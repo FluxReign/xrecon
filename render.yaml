@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: xrecon-studio-web
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: XRECON_ACCESS_KEY
+        generateValue: true
+      - key: PORT
+        value: 8765
