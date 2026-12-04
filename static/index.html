@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>XRECON Studio | Intelligence Workspace</title><link rel="stylesheet" href="/style.css"/></head><body>
+<section class="auth-screen" id="authGate">
+  <div class="auth-card"><div class="brand"><span class="mark">XR</span><span>XRECON <b>STUDIO</b><small>WEB INTELLIGENCE CONSOLE</small></span></div>
+  <div class="auth-badge">RESTRICTED WORKSPACE ACCESS</div>
+  <h1>Welcome to your console.</h1><p>Enter the access key configured for this deployment to unlock your research workspace.</p>
+  <form id="authForm"><label for="accessKey">DEPLOYMENT ACCESS KEY</label><input type="password" id="accessKey" autocomplete="off" required placeholder="Enter your private access key"/><button type="submit" class="primary">Unlock workspace ↗</button></form><p class="error" id="authError" role="alert"></p><div class="fineprint">Private session · TLS secured by host · Public-domain research</div></div>
+</section>
+<div id="appShell" class="app-shell" hidden>
+<aside class="sidebar">
+  <div class="brand"><span class="mark">XR</span><span>XRECON <b>STUDIO</b><small>OSINT CONTROL CENTER</small></span></div>
+  <div class="aside-label">INTELLIGENCE WORKSPACE</div>
+  <nav id="navigation">
+    <button class="nav active" data-tab="overview"><span>◈</span> Dashboard</button>
+    <button class="nav" data-tab="network"><span>◎</span> Network &amp; TLS</button>
+    <button class="nav" data-tab="headers"><span>▤</span> HTTP &amp; Security</button>
+    <button class="nav" data-tab="crawl"><span>⌘</span> Web Intelligence</button>
+    <button class="nav" data-tab="findings"><span>◇</span> Findings</button>
+  </nav>
+  <div class="aside-foot"><span class="online-dot"></span> SCANNER ONLINE <p>Active, limited public-website reconnaissance. Only assess systems you are authorized to test.</p><small>BUILD 2.0 / WEB</small></div>
+</aside>
+<main class="main">
+  <header><div><div class="eyebrow">OPERATIONS / <span id="breadcrumb">DASHBOARD</span></div><h1 id="pagetitle">Intelligence dashboard</h1></div><div class="header-actions"><span id="today"></span><span class="avatar">XR</span></div></header>
+  <section class="hero"><div class="hero-copy"><span class="chip">◉ LIVE RECONNAISSANCE ENGINE</span><h2>Explore the public web.<br/><em>Reveal the details.</em></h2><p>Website intelligence, secure configuration observations, certificate details and controlled link discovery — unified in one workspace.</p></div><div class="radar"><span></span><i></i></div></section>
+  <section class="scan-card">
+    <div class="section-head"><div><div class="eyebrow">TARGET ACQUISITION</div><h3>Start reconnaissance</h3></div><span class="pill">PUBLIC DOMAINS ONLY</span></div>
+    <form id="scanform"><div class="target-row"><span class="target-icon">⌖</span><input type="text" id="target" placeholder="Enter an authorized public domain, e.g. example.com" value="example.com" required/><button class="primary" id="scanbutton" type="submit">◉ &nbsp; RUN SCAN</button></div>
+      <label class="checkbox"><input type="checkbox" id="crawlToggle" checked/> Crawl up to 4 same-host pages</label><div id="progressWrap" class="progress-wrap" hidden><div class="progress-bar"><div></div></div><span>Resolving domain and collecting public observations…</span></div><p id="error" class="error" role="alert"></p>
+    </form>
+  </section>
+  <section class="history-card"><div class="section-head"><div><div class="eyebrow">INVESTIGATION ARCHIVE</div><h3>Saved investigations</h3></div><button type="button" id="refreshHistory" class="ghost">↻ Refresh</button></div><div id="historyList" class="history-list"><span class="muted">Loading reports…</span></div></section>
+  <div id="report" hidden>
+    <div class="report-head"><div><div class="eyebrow">INTELLIGENCE REPORT</div><h3 id="reportDomain">—</h3><span class="muted" id="reportTime"></span></div><div class="report-actions"><button id="jsonBtn" class="ghost">↓ JSON</button><button id="csvBtn" class="ghost">↓ CSV</button><button id="printBtn" class="ghost">↗ Print</button></div></div>
+    <section id="overview" class="view active"><div class="stats"><div class="stat"><small>RESOLVED IPs</small><strong id="countIps">—</strong><span>Public infrastructure</span></div><div class="stat"><small>DISCOVERED LINKS</small><strong id="countLinks">—</strong><span>Homepage references</span></div><div class="stat"><small>CRAWLED PAGES</small><strong id="countPages">—</strong><span>Same-host responses</span></div><div class="stat"><small>OBSERVATIONS</small><strong id="countFindings">—</strong><span>Review indicators</span></div></div>
+      <div class="columns"><div class="panel"><h4>◈ Site intelligence</h4><div id="overviewDetails"></div></div><div class="panel"><h4>◉ Research timeline</h4><div id="timeline"></div></div></div>
+    </section>
+    <section id="network" class="view"><div class="columns"><div class="panel"><h4>◎ DNS resolution</h4><div id="dnsList"></div></div><div class="panel"><h4>◈ TLS certificate</h4><div id="tlsList"></div></div></div></section>
+    <section id="headers" class="view"><div class="columns"><div class="panel"><h4>▤ Response headers</h4><div id="httpList" class="scroll"></div></div><div class="panel"><h4>◆ Security headers</h4><div id="securityList"></div></div></div></section>
+    <section id="crawl" class="view"><div class="columns"><div class="panel"><h4>⌘ Discovered links</h4><div id="linkList" class="scroll"></div></div><div class="panel"><h4>◈ Site files &amp; crawl results</h4><div id="siteFiles" class="scroll"></div></div></div></section>
+    <section id="findings" class="view"><div class="panel"><h4>◇ Findings and limitations</h4><div id="findingList"></div></div></section>
+  </div>
+  <div id="emptyState" class="empty"><div>⌁</div><h3>Your next investigation starts here</h3><p>Enter a public domain above to run a real reconnaissance scan. Results, report exports and saved history will appear in this workspace.</p></div>
+  <footer>XRECON STUDIO · AUTHORIZED PUBLIC WEBSITE RESEARCH · Observations are not a vulnerability assessment.</footer>
+</main></div>
+<script src="/app.js"></script></body></html>
